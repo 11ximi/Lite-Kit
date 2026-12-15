@@ -2,8 +2,20 @@
 
 ## Purpose
 
-`lite-kit` is the shared pure-Go foundation for `Lite-*` MyGo desktop apps
-(such as `Lite-wsl` and `Lite-Music`).
+`lite-kit` is the shared pure-Go **foundation library** for `Lite-*` MyGo
+desktop apps (such as `Lite-wsl` and `Lite-Music`): desktop runtime/updater
+(`appkit/`), optional UI primitives (`uikit/`), reusable CI/release pipelines,
+and MyGo catalog/ecosystem sync.
+
+## Scope Boundary
+
+- Lite-Kit is **not** the universal app specification or project template.
+  App architecture conventions, Git/release workflow, and scaffolding belong to
+  [`11ximi/Lite-App-Template`](https://github.com/11ximi/Lite-App-Template).
+- Do not add full-app scaffolds, workflow SOPs, or product conventions here.
+- `uikit/` is an optional set of shared primitives, not a mandated design
+  system. Existing apps must not replace their own shell/design with
+  `uikit.Shell`/tokens unless the product explicitly chooses a redesign.
 
 ## Rules
 

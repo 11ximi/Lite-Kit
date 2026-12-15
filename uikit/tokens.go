@@ -1,8 +1,11 @@
-// Package uikit provides a thin, upgrade-resilient UI facade built on
-// official github.com/egoist/mygo/ui and github.com/egoist/mygo/style, plus a
-// single-file icon adapter. Lite-* apps build their UI on official MyGo
-// controls while sharing cohesive visual tokens, navigation shell, and
-// settings/about templates from this package.
+// Package uikit provides optional shared UI primitives built on official
+// github.com/egoist/mygo/ui and github.com/egoist/mygo/style, plus a
+// single-file icon adapter.
+//
+// Lite-Kit is a foundation library, not an app template or design standard.
+// Downstream apps may adopt any subset of these helpers and should keep their
+// own product shell and visual design; replacing an existing app's design with
+// Shell/tokens is a product decision, not a migration requirement.
 package uikit
 
 import (
