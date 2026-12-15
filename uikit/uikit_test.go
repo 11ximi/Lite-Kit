@@ -2,7 +2,9 @@ package uikit
 
 import (
 	"testing"
+	"time"
 
+	"github.com/11ximi/lite-kit/appkit"
 	"github.com/egoist/mygo/ui"
 )
 
@@ -76,5 +78,50 @@ func TestSettingsAndAboutSections(t *testing.T) {
 	}
 	if !openedLogs {
 		t.Fatalf("expected OnOpenLogs to be invoked")
+	}
+}
+
+// UpdateCard wires Check for Updates and switches to Restart to Update when ready.
+func TestUpdateCardStates(t *testing.T) {
+	st := ui.NewSignal(appkit.UpdateState{
+		Phase:          appkit.PhaseIdle,
+		Supported:      true,
+		CurrentVersion: "0.1.0",
+	})
+	autoUpd := ui.NewSignal(true)
+	checked := false
+	relaunched := false
+
+	tester := ui.NewTester(func() {
+		ui.Column().Children(func() {
+			UpdateCard(st, UpdateCardOptions{
+				AppName:    "Lite-Demo",
+				AutoUpdate: autoUpd,
+				OnCheckNow: func() { checked = true },
+				OnRelaunch: func() { relaunched = true },
+			})
+		})
+	}, 720, 480)
+
+	if err := tester.Click("Check for Updates"); err != nil {
+		t.Fatalf("Click Check for Updates: %v", err)
+	}
+	if !checked {
+		t.Fatalf("expected OnCheckNow callback to fire")
+	}
+
+	st.Set(appkit.UpdateState{
+		Phase:          appkit.PhaseReady,
+		Supported:      true,
+		CurrentVersion: "0.1.0",
+		NextVersion:    "0.2.0",
+		Progress:       1,
+	})
+	tester.Advance(16 * time.Millisecond)
+	if err := tester.Click("Restart to Update"); err != nil {
+		t.Fatalf("Click Restart to Update: %v", err)
+	}
+	if !relaunched {
+		t.Fatalf("expected OnRelaunch callback to fire")
 	}
 }

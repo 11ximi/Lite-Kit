@@ -121,3 +121,33 @@ func TestSingleInstanceLock(t *testing.T) {
 	}
 	_ = third.Release()
 }
+
+func TestBootstrapLifecycle(t *testing.T) {
+	type appCfg struct {
+		AutoUpdate bool `json:"auto_update"`
+	}
+	base := t.TempDir()
+	rt, err := Bootstrap(BootstrapOptions[appCfg]{
+		AppID:          "lite-demo",
+		BaseDir:        base,
+		Defaults:       func() appCfg { return appCfg{AutoUpdate: true} },
+		SingleInstance: true,
+	})
+	if err != nil {
+		t.Fatalf("Bootstrap: %v", err)
+	}
+	if !rt.Config.Get().AutoUpdate {
+		t.Fatalf("expected default AutoUpdate=true")
+	}
+	// Second bootstrap with same BaseDir/AppID must fail with ErrAlreadyRunning.
+	if _, err := Bootstrap(BootstrapOptions[appCfg]{
+		AppID:          "lite-demo",
+		BaseDir:        base,
+		SingleInstance: true,
+	}); !errors.Is(err, ErrAlreadyRunning) {
+		t.Fatalf("second Bootstrap err = %v, want ErrAlreadyRunning", err)
+	}
+	if err := rt.Close(); err != nil {
+		t.Fatalf("Close: %v", err)
+	}
+}
