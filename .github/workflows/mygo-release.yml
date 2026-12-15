@@ -65,7 +65,7 @@ jobs:
     outputs:
       tag: ${{ steps.tag.outputs.tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
       - name: Resolve and verify release tag against mygo.config.ts
         id: tag
@@ -124,7 +124,7 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: refs/tags/${{ needs.draft-release.outputs.tag }}
       - uses: oven-sh/setup-bun@v2
@@ -179,7 +179,7 @@ jobs:
     needs: draft-release
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: refs/tags/${{ needs.draft-release.outputs.tag }}
       - uses: oven-sh/setup-bun@v2
@@ -231,7 +231,7 @@ jobs:
     needs: draft-release
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: refs/tags/${{ needs.draft-release.outputs.tag }}
       - uses: oven-sh/setup-bun@v2
