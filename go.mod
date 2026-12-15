@@ -7,7 +7,7 @@ tool github.com/egoist/mygo/cmd/mygo
 require (
 	github.com/Cyenoch/mygoicons v0.5.0
 	github.com/egoist/mygo v1.0.0-beta.13
-	golang.org/x/sys v0.50.0
+	golang.org/x/sys v0.51.0
 )
 
 require (
