@@ -1,4 +1,4 @@
-.PHONY: test check sync sync-offline upgrade-mygo
+.PHONY: test check sync sync-offline upgrade-mygo link-skills
 
 test:
 	CGO_ENABLED=0 go test -v ./...
@@ -22,3 +22,10 @@ upgrade-mygo:
 	go mod tidy
 	go run ./cmd/litekit-sync
 	$(MAKE) check
+
+# Symlink this repo's live-updated skills into Claude Code and Pi (Antigravity uses ~/.gemini/config/skills.json)
+link-skills:
+	mkdir -p $(HOME)/.claude/skills $(HOME)/.pi/agent/skills
+	ln -sfn $(CURDIR)/.agents/skills/mygo-native-ui $(HOME)/.claude/skills/mygo-native-ui
+	ln -sfn $(CURDIR)/.agents/skills/mygo-native-ui $(HOME)/.pi/agent/skills/mygo-native-ui
+	@echo "Linked mygo-native-ui skill for Claude Code and Pi -> $(CURDIR)/.agents/skills/mygo-native-ui"
