@@ -39,4 +39,4 @@ jobs:
           go run ./cmd/litekit-sync -offline
           tmp="$(mktemp -d)"
           go run ./cmd/litekit-new -name "Lite-Smoke" -module "example.com/lite-smoke" -out "$tmp/lite-smoke"
-          (cd "$tmp/lite-smoke" && go mod edit -replace "github.com/11ximi/lite-kit=$GITHUB_WORKSPACE" && go mod tidy && go test -count=1 ./... && GOOS=windows GOARCH=amd64 go build ./...)
+          (cd "$tmp/lite-smoke" && go mod edit -replace "github.com/11ximi/Lite-Kit=$GITHUB_WORKSPACE" && go mod tidy && go test -count=1 ./... && GOOS=windows GOARCH=amd64 go build ./...)

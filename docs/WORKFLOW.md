@@ -106,7 +106,7 @@ Rules:
 ## 5. Starting a New `Lite-*` Desktop App in 1 Minute
 
 ```bash
-go run github.com/11ximi/lite-kit/cmd/litekit-new@latest \
+go run github.com/11ximi/Lite-Kit/cmd/litekit-new@latest \
   -name "Lite-Notes" \
   -slug "lite-notes" \
   -module "github.com/11ximi/Lite-Notes" \

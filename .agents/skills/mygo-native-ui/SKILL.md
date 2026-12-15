@@ -2,7 +2,7 @@
 name: mygo-native-ui
 description: >-
   Guides pure-Go Native UI development with github.com/egoist/mygo and
-  github.com/11ximi/lite-kit. Use whenever building, designing, or refactoring
+  github.com/11ximi/Lite-Kit. Use whenever building, designing, or refactoring
   MyGo desktop UI, choosing widgets, styling, or evaluating MyGo component
   libraries so the agent reuses official built-in components, lite-kit adapters,
   and version-verified libraries instead of hand-rolling controls or guessing APIs.
@@ -10,7 +10,7 @@ description: >-
 
 # MyGo Native UI & Lite-Kit Guide
 
-This skill is maintained and auto-synced inside `github.com/11ximi/lite-kit`.
+This skill is maintained and auto-synced inside `github.com/11ximi/Lite-Kit`.
 Run `go run ./cmd/litekit-sync` inside `lite-kit` anytime MyGo or community
 libraries release updates to refresh the reference tables below automatically.
 
@@ -22,8 +22,8 @@ libraries release updates to refresh the reference tables below automatically.
    - **`v0.9.x` (pre-1.0 immediate mode)**: Views re-run per frame with `*ui.Context`. Never mix 0.9 and 1.0 APIs; read `<mygo-dir>/docs/ui/migration.md` before upgrading.
 2. **Official MyGo first + `lite-kit` adapters; zero unverified third-party UI kits.**
    - Before writing any custom widget, check [builtin-catalog.md](./references/builtin-catalog.md) (auto-generated from the pinned MyGo source).
-   - Reuse `github.com/11ximi/lite-kit/appkit` (`Bootstrap`, `Paths`, `ConfigStore`, `Logger`, `SingleInstance`, `UpdateManager`) and `github.com/11ximi/lite-kit/uikit` (design tokens, icons adapter, `Shell`, `SettingsSection`, `UpdateCard`, `AboutSection`).
-   - Follow `github.com/11ximi/lite-kit/docs/WORKFLOW.md` for Git branching (1 task = 1 branch, never stack patches on dirty `main`), three-way release versioning, and signed auto-update packaging.
+   - Reuse `github.com/11ximi/Lite-Kit/appkit` (`Bootstrap`, `Paths`, `ConfigStore`, `Logger`, `SingleInstance`, `UpdateManager`) and `github.com/11ximi/Lite-Kit/uikit` (design tokens, icons adapter, `Shell`, `SettingsSection`, `UpdateCard`, `AboutSection`).
+   - Follow `github.com/11ximi/Lite-Kit/docs/WORKFLOW.md` for Git branching (1 task = 1 branch, never stack patches on dirty `main`), three-way release versioning, and signed auto-update packaging.
    - When custom styling is needed, prefer MyGo's `*Base` widgets (`ButtonBase`, `DialogBase`, `SliderBase`, `PopoverBase`, `ComboboxBase`, `ContextMenuBase`, `MenuBase`, `ToastViewportBase`, `SwitchBase`, `CheckboxBase`) to preserve keyboard, focus, and accessibility behavior.
    - Before adding any third-party library, check [ecosystem-matrix.md](./references/ecosystem-matrix.md) (auto-synced from `awesome-mygo`). Prefer low-breakage libraries (icon/asset packages like `mygoicons` isolated behind an adapter) and reject any library lagging on an incompatible MyGo major era.
 3. **Verify exact signatures against local source — zero guessing.**

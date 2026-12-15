@@ -1,5 +1,5 @@
 // Command litekit-new scaffolds a complete, ready-to-build, ready-to-release
-// pure-Go MyGo desktop application built on github.com/11ximi/lite-kit.
+// pure-Go MyGo desktop application built on github.com/11ximi/Lite-Kit.
 //
 // Usage:
 //
@@ -40,7 +40,7 @@ func main() {
 	ghRepo := flag.String("github", "", "GitHub owner/repo (defaults to owner/repo parsed from -module)")
 	outDir := flag.String("out", "", "Output directory path (must not contain go.mod)")
 	mygoVer := flag.String("mygo", "v1.0.0-beta.13", "Pinned github.com/egoist/mygo version")
-	kitVer := flag.String("kit", "v0.2.0", "Pinned github.com/11ximi/lite-kit version")
+	kitVer := flag.String("kit", "v0.3.0", "Pinned github.com/11ximi/Lite-Kit version")
 	goVer := flag.String("go", "1.27.4", "Go version for go.mod")
 	win := flag.Bool("windows", true, "Enable Windows release builds")
 	mac := flag.Bool("macos", false, "Enable macOS release builds")
@@ -167,7 +167,7 @@ go {{.GoVersion}}
 tool github.com/egoist/mygo/cmd/mygo
 
 require (
-	github.com/11ximi/lite-kit {{.LiteKitVer}}
+	github.com/11ximi/Lite-Kit {{.LiteKitVer}}
 	github.com/egoist/mygo {{.MyGoVersion}}
 )
 `,
@@ -202,8 +202,8 @@ import (
 	"fmt"
 	"log/slog"
 
-	"github.com/11ximi/lite-kit/appkit"
-	"github.com/11ximi/lite-kit/uikit"
+	"github.com/11ximi/Lite-Kit/appkit"
+	"github.com/11ximi/Lite-Kit/uikit"
 	"github.com/egoist/mygo"
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
@@ -373,7 +373,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/11ximi/lite-kit/appkit"
+	"github.com/11ximi/Lite-Kit/appkit"
 	"github.com/egoist/mygo/ui"
 )
 
@@ -456,7 +456,7 @@ concurrency:
 
 jobs:
   ci:
-    uses: 11ximi/lite-kit/.github/workflows/mygo-ci.yml@main
+    uses: 11ximi/Lite-Kit/.github/workflows/mygo-ci.yml@main
     with:
       run_macos: {{.BuildMacOS}}
       check_windows_cross: {{.BuildWindows}}
@@ -473,7 +473,7 @@ permissions:
 
 jobs:
   release:
-    uses: 11ximi/lite-kit/.github/workflows/mygo-release.yml@main
+    uses: 11ximi/Lite-Kit/.github/workflows/mygo-release.yml@main
     with:
       build_windows: {{.BuildWindows}}
       build_macos: {{.BuildMacOS}}
@@ -497,7 +497,7 @@ All notable changes to **{{.AppName}}** will be documented in this file.
 	"RELEASING.md": `# Releasing {{.AppName}}
 
 This project follows the shared Lite Desktop Release SOP defined in
-` + "`github.com/11ximi/lite-kit/docs/WORKFLOW.md`" + `.
+` + "`github.com/11ximi/Lite-Kit/docs/WORKFLOW.md`" + `.
 
 ## Checklist
 1. Keep three versions identical: ` + "`mygo.config.ts`" + ` (` + "`version`" + `), ` + "`CHANGELOG.md`" + ` (` + "`## [X.Y.Z]`" + `), and Git tag ` + "`vX.Y.Z`" + `.
@@ -524,7 +524,7 @@ This project follows the shared Lite Desktop Release SOP defined in
 
 ` + "`{{.AppName}}`" + ` is a pure-Go desktop application built on
 ` + "`github.com/egoist/mygo`" + ` (Native UI, ` + "`CGO_ENABLED=0`" + `) and
-` + "`github.com/11ximi/lite-kit`" + `.
+` + "`github.com/11ximi/Lite-Kit`" + `.
 
 ## Workflow & Engineering Rules
 
@@ -546,7 +546,7 @@ GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build ./...
 	"README.md": `# {{.AppName}}
 
 Lightweight pure-Go desktop application built with [MyGo](https://github.com/egoist/mygo)
-and [lite-kit](https://github.com/11ximi/lite-kit).
+and [lite-kit](https://github.com/11ximi/Lite-Kit).
 
 ## Development
 

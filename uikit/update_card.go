@@ -1,7 +1,7 @@
 package uikit
 
 import (
-	"github.com/11ximi/lite-kit/appkit"
+	"github.com/11ximi/Lite-Kit/appkit"
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 )

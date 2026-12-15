@@ -1,4 +1,4 @@
-# lite-kit
+# Lite-Kit
 
 Complete pure-Go MyGo desktop application framework for `Lite-*` apps
 (`Lite-Music`, `Lite-wsl`, and future tools): **shared runtime & auto-updater**,
@@ -20,7 +20,7 @@ ecosystem catalogs & AI skills**.
 ## Quickstart: Scaffold a New Desktop App
 
 ```bash
-go run github.com/11ximi/lite-kit/cmd/litekit-new@v0.2.0 \
+go run github.com/11ximi/Lite-Kit/cmd/litekit-new@v0.3.0 \
   -name "Lite-Notes" \
   -module "github.com/11ximi/Lite-Notes" \
   -out ./lite-notes
@@ -56,7 +56,7 @@ on:
 permissions: { contents: read }
 jobs:
   ci:
-    uses: 11ximi/lite-kit/.github/workflows/mygo-ci.yml@main
+    uses: 11ximi/Lite-Kit/.github/workflows/mygo-ci.yml@main
     with:
       run_macos: false
       check_windows_cross: true
@@ -71,7 +71,7 @@ on:
 permissions: { contents: write }
 jobs:
   release:
-    uses: 11ximi/lite-kit/.github/workflows/mygo-release.yml@main
+    uses: 11ximi/Lite-Kit/.github/workflows/mygo-release.yml@main
     with:
       build_windows: true
       build_macos: false

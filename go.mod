@@ -1,4 +1,4 @@
-module github.com/11ximi/lite-kit
+module github.com/11ximi/Lite-Kit
 
 go 1.27.4
 
