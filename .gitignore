@@ -1,0 +1,7 @@
+*.exe
+*.out
+*.test
+.DS_Store
+dist/
+go.work
+go.work.sum

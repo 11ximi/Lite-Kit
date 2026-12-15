@@ -1,0 +1,109 @@
+name: Reusable MyGo Pure-Go Release
+
+on:
+  workflow_call:
+    inputs:
+      build_windows:
+        description: "Build Windows amd64/arm64 artifacts"
+        type: boolean
+        default: true
+      build_macos:
+        description: "Build macOS arm64/amd64 artifacts"
+        type: boolean
+        default: false
+      build_linux:
+        description: "Build Linux amd64/arm64 artifacts"
+        type: boolean
+        default: false
+      windows_platforms:
+        description: "MyGo platform list for Windows builds"
+        type: string
+        default: "windows/amd64,windows/arm64"
+      macos_platforms:
+        description: "MyGo platform list for macOS builds"
+        type: string
+        default: "darwin/arm64,darwin/amd64"
+      linux_platforms:
+        description: "MyGo platform list for Linux builds"
+        type: string
+        default: "linux/amd64,linux/arm64"
+      install_nsis:
+        description: "Install NSIS on Linux runner for Windows installers"
+        type: boolean
+        default: true
+      extra_build_args:
+        description: "Extra arguments appended to `go tool mygo build`"
+        type: string
+        default: ""
+    secrets:
+      MYGO_UPDATER_PRIVATE_KEY:
+        description: "Optional MyGo updater signing private key (`mygo keygen`)"
+        required: false
+
+jobs:
+  draft-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create draft release for pushed tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" \
+              --repo "$GITHUB_REPOSITORY" \
+              --draft \
+              --verify-tag \
+              --title "$GITHUB_REF_NAME" \
+              --generate-notes
+          fi
+
+  build-windows:
+    if: ${{ inputs.build_windows }}
+    needs: draft-release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Install NSIS
+        if: ${{ inputs.install_nsis }}
+        run: sudo apt-get update && sudo apt-get install -y nsis
+      - name: Build and upload Windows artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CGO_ENABLED: "0"
+          MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
+        run: go tool mygo build -platform "${{ inputs.windows_platforms }}" -upload ${{ inputs.extra_build_args }}
+
+  build-linux:
+    if: ${{ inputs.build_linux }}
+    needs: draft-release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Build and upload Linux artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CGO_ENABLED: "0"
+          MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
+        run: go tool mygo build -platform "${{ inputs.linux_platforms }}" -upload ${{ inputs.extra_build_args }}
+
+  build-macos:
+    if: ${{ inputs.build_macos }}
+    needs: draft-release
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Build and upload macOS artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CGO_ENABLED: "0"
+          MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
+        run: go tool mygo build -platform "${{ inputs.macos_platforms }}" -upload ${{ inputs.extra_build_args }}
