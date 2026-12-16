@@ -1,86 +1,30 @@
-# Lite-Kit
+# Lite-Kit（已归档 / Archived）
 
-Shared pure-Go **foundation library** for `Lite-*` MyGo desktop apps
-(`Lite-Music`, `Lite-wsl`, and future tools): reusable runtime/updater,
-optional UI primitives, reusable CI/release pipelines, and MyGo ecosystem
-catalog syncing.
+Lite-Kit 已停止维护并归档。它此前提供的运行时（路径、偏好存储、轮转日志、
+单实例锁、自动更新）、可选 UI 原语、CI/发布流水线、MyGo 目录/生态同步与
+AI skill，均已由 MyGo 官方能力或 [awesememygo.dev](https://awesememygo.dev)
+覆盖，继续维护只会重复造轮子。
 
-## Scope Boundary
+## 现在该用什么
 
-- **Lite-Kit is a base layer, not a universal spec or project template.**
-  Apps may adopt any subset of its packages and workflows.
-- **Project conventions, scaffolding, Git/release SOP, and the starter
-  template live in
-  [`11ximi/Lite-App-Template`](https://github.com/11ximi/Lite-App-Template).**
-  That template is still under active design/refinement; Lite-Kit does not
-  dictate downstream app structure, workflow, or visual design.
-- `uikit/` contains optional shared primitives. It is **not** a mandated design
-  system: existing apps should keep their own shell/design unless the product
-  explicitly chooses a redesign.
+| 以前的 Lite-Kit | 官方 / 生态替代 |
+| :--- | :--- |
+| `appkit.Paths` | `mygo.App.Path(mygo.PathUserData / PathCache / PathLogs / …)` |
+| `appkit.SingleInstance` | `mygo.App.RequestSingleInstanceLock()` + `mygo.App.OnSecondInstance` |
+| `appkit.ConfigStore[T]` | `mygo/plugins/preferences`（小值）或应用内约 100 行 JSON 存储（带默认值/损坏恢复） |
+| `appkit.UpdateManager` + `uikit.UpdateCard` | `mygo/plugins/updater`（`mygo.Use(updater.New(...))`：后台检查、更新窗口、发布说明、安装/稍后/跳过、自动下载偏好、多语言） |
+| `appkit.Logger` | 官方无通用轮转 logger；应用内约 100 行 `slog` 轮转 writer，日志写入 `mygo.App.Path(mygo.PathLogs)` |
+| `uikit.*`（Shell/tokens/SettingsSection/About/icons） | `mygo/ui`、`mygo/style`，以及 awesememygo 收录的 UI 组件库（如 `mygoicons`、`mygo-kit`、`frostui`、`mygo-ui` 等） |
+| 可复用 CI / 发布 workflow | MyGo 官方文档 `docs/github-actions.md`、`docs/distribution.md`、`docs/updates.md` |
+| Lite-App-Template | 官方 `mygo-cli init` 或 awesememygo「模板」类目收录的模板 |
+| `docs/BUILTIN_CATALOG.md` / `docs/ECOSYSTEM.md` / `cmd/litekit-sync` | [awesememygo.dev](https://awesememygo.dev)（5 语言、评分、每周校验）与 MyGo 官方 `docs/` |
+| `.agents/skills/mygo-native-ui` | 官方 `docs/ui/`、`examples/` 与 awesememygo「AI 工具」类目（`mygo-skills`、`mygo-mcp` 等） |
 
-## What's Included
+## 参考
 
-| Pillar | Location | What It Solves |
-| :--- | :--- | :--- |
-| **Desktop Runtime & Auto-Updater** | `appkit/` | `Bootstrap[T]` (OS paths, atomic `ConfigStore[T]`, rotating `slog` `Logger`, cross-platform `SingleInstance` lock) + `UpdateManager` (15s/6h silent background check, signed in-place install, non-intrusive restart, rollback detection, injectable `UpdateBackend` for tests). UI-free. |
-| **Optional UI Primitives** | `uikit/` | Theme-aware tokens (`style.Palette`), single-file Lucide icon adapter (`mygoicons`), optional `Shell` (`ui.Sidebar` + `ui.DynamicOn` + `ui.ToastViewport`), `SettingsSection`, non-jumping `UpdateCard`, and `AboutSection`. Adopt only what fits your app. |
-| **Reusable CI & Packaging Pipelines** | `.github/workflows/mygo-ci.yml`, `mygo-release.yml` | Reusable CI (Linux/macOS + Windows cross-check + `mygo vet`) and Release pipeline (tag vs `mygo.config.ts` validation, `CHANGELOG.md` extraction, Draft Release, per-OS Go cache, optional Apple Developer ID signing/notarization, signed update manifests + installers). |
-| **Living Catalog & AI Skill** | `cmd/litekit-sync`, `.agents/skills/` | Auto-regenerates [docs/BUILTIN_CATALOG.md](docs/BUILTIN_CATALOG.md), [docs/ECOSYSTEM.md](docs/ECOSYSTEM.md), and `mygo-native-ui` skill references from the pinned MyGo `go doc` + live `awesome-mygo`. |
+- MyGo 框架与文档：https://github.com/egoist/mygo （`docs/`）
+- MyGo 官网：https://mygo.egoist.dev
+- 生态目录（应用 / 插件 / 组件 / 状态管理 / 模板 / AI 工具 / 文档）：https://awesememygo.dev
 
-## Starting a New App
-
-Use [`11ximi/Lite-App-Template`](https://github.com/11ximi/Lite-App-Template):
-
-```bash
-gh repo create 11ximi/Lite-Notes --template 11ximi/Lite-App-Template --public --clone
-cd Lite-Notes
-make init NAME="Lite Notes" MODULE="github.com/11ximi/Lite-Notes"
-```
-
-## Multi-Agent Skill Sync (Antigravity + Claude Code + Pi)
-
-```bash
-make link-skills   # symlinks .agents/skills/mygo-native-ui into Claude Code & Pi
-```
-*(Antigravity loads `/home/suyu/lite-kit/.agents/skills` via `~/.gemini/config/skills.json`.)*
-
-## Upgrading MyGo & Keeping Everything Fresh
-
-```bash
-make sync                              # refresh built-in catalog + awesome-mygo matrix
-make upgrade-mygo VER=v1.0.0-beta.14   # bump MyGo, re-sync docs/skills, run full checks
-```
-
-## Reusable GitHub Actions in Downstream Apps
-
-**`.github/workflows/ci.yml`**
-```yaml
-name: CI
-on:
-  push: { branches: [main] }
-  pull_request:
-permissions: { contents: read }
-jobs:
-  ci:
-    uses: 11ximi/Lite-Kit/.github/workflows/mygo-ci.yml@main
-    with:
-      run_macos: false
-      check_windows_cross: true
-```
-
-**`.github/workflows/release.yml`**
-```yaml
-name: Release
-on:
-  push: { tags: ["v*"] }
-  workflow_dispatch:
-permissions: { contents: write }
-jobs:
-  release:
-    uses: 11ximi/Lite-Kit/.github/workflows/mygo-release.yml@main
-    with:
-      build_windows: true
-      build_macos: false
-      build_linux: false
-    secrets: inherit
-```
+历史代码保留在 git 历史与 `v0.1.0`–`v0.3.0` tag 中，仅供查阅，不再更新。
+Lite-WSL 等应用已直接迁移到 MyGo 官方 API 与插件，不再依赖本仓库。
